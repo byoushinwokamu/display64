@@ -4,6 +4,7 @@
 #include <cstring>
 #include "emulate.hh"
 #include "3d.hh"
+#include "layer.hh"
 
 using namespace std;
 
@@ -295,14 +296,37 @@ int main(int argc, char** argv) {
 	// draw_horizontalline(rows, 20, {0, 126, 255});
 	// draw_point(rows, 1,1, {255, 255, 128});
 
-	float ax=0, ay=0;
+	// cube
+	// float ax=0, ay=0;
+	// while(1)
+	// {
+	// 	clear_framebuffer();
+	// 	render_cube_frame(ax, ay);
+	// 	printFrame(fb);
+	// 	ax+=0.04f;
+	// 	ay+=0.04f;
+	// }
+
+	// layer
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
+	layer_add_random();
 	while(1)
 	{
-		clear_framebuffer();
-		render_cube_frame(ax, ay);
-		printFrame(fb);
-		ax+=0.04f;
-		ay+=0.04f;
+		layer_move();
+		// for(int i=0; i<7;i++)
+		// cout<<(int)layers[0].r[i]<<endl;
+		for(int i=0;i<64;i++)
+			printData(layer_capture_row(i));
+		system("sleep 0.1");
 	}
 
 	// 프린트
