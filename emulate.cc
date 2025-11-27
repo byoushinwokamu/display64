@@ -1,14 +1,10 @@
 #include <iostream>
 #include <cstdint>
+#include <cstdlib>
+
+#include "emulate.hh"
 
 using namespace std;
-
-typedef struct
-{
-	uint8_t r[64];
-	uint8_t g[64];
-	uint8_t b[64];
-} row_t;
 
 void printPixel(int r, int g, int b) {
     // 배경색을 RGB로 설정 (48;2;R;G;B)
@@ -25,4 +21,11 @@ void printData(row_t rows)
 		printPixel(rows.r[j], rows.g[j], rows.b[j]);
 	}
 	cout<<endl;
+}
+
+void printFrame(row_t* rows)
+{
+	for(int i=0;i<64;i++)
+		printData(rows[i]);
+	system("sleep 0.1");
 }

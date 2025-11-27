@@ -1,7 +1,7 @@
 CC = g++
 CFLAGS = -std=c++17 -g
 
-OBJ = main.o emulate.o
+OBJ = main.o emulate.o 3d.o
 TARGET = main
 
 $(TARGET): $(OBJ)
