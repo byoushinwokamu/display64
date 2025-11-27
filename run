@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# 총 실행 횟수는 0부터 100까지 (101회)
+COUNT=101
+
+# 각 명령 실행 후 지연 시간 (초)
+# 0.1초 지연
+DELAY_TIME="0.1" 
+
+echo "--- 스크립트 실행 시작: ./main 0 부터 ./main 100 까지 (0.1초 간격) ---"
+
+for i in $(seq 0 100); do
+    # 명령어 실행
+    echo "실행 중: ./main $i"
+    ./main $i
+
+    # 다음 명령 실행 전에 0.1초 대기
+    if [ "$i" -lt $((COUNT - 1)) ]; then
+        sleep $DELAY_TIME
+    fi
+done
+
+echo "--- 모든 명령 실행 완료 ---"
